@@ -1,0 +1,27 @@
+# MSI-SEER environment.
+# Versions are those of the environment in which MSI-SEER inference was verified (Python 3.10, CUDA 12.1 build of PyTorch).
+# Create with:  conda env create -f environment.yml   then:  conda activate msiseer
+name: msiseer
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.1.2
+      - torchvision==0.16.2
+      - numpy==1.26.4
+      - pandas==2.3.3
+      - scipy==1.15.3
+      - scikit-learn==1.7.2
+      - scikit-image==0.25.2
+      - pillow==10.4.0
+      - openslide-python==1.4.6
+      - openslide-bin==4.0.0.13
+      - matplotlib==3.10.8
+      - tqdm==4.70.2
+      - cblind==2.3.2       # colour map of the heatmaps
+      - ipykernel==7.3.0    # to run the notebooks
+      - nbconvert==7.17.2   # to run the notebooks from the command line
+      # - efficientnet_pytorch   # only for baselines/ (EfficientNet baseline)

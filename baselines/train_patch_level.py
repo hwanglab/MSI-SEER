@@ -47,7 +47,7 @@ parser.add_argument('--test_dir', type=str, default=None,
                     help='test data csv file directory')
 parser.add_argument('--result_dir', type=str, default='results', 
                     help='results root directory')
-parser.add_argument('--exp', type=str, default='train_Severance_3fold', 
+parser.add_argument('--exp', type=str, default='train_CRC_3fold', 
                     help='experiment name for experiment folder directory')
 parser.add_argument('--splits', type=str, default=None, 
                     help='data split csv file directory for k-fold cross validation')

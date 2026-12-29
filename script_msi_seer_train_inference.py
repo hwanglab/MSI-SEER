@@ -48,7 +48,7 @@ parser.add_argument('--flag_train_model', type=bool, default=True)
 parser.add_argument('--save_directory', type=str, default='./')
 
 parser.add_argument('--flag_mean_function', type=bool, default=True)
-parser.add_argument('--model_ref_path', type=str, default='./model_weights/prior_means_fromMSIDETECT/')
+parser.add_argument('--msidetect_dir', type=str, default='./MSIDETECT_models/')  # Exp0-8_MODEL_Full from Zenodo 5151502
 
 # setting = parser.parse_args()
 setting, unknown = parser.parse_known_args()
@@ -85,17 +85,15 @@ if __name__ == "__main__":
     N_MSIDETECT_models = 9    
     # N_MSIDETECT_models = 2
     
-    if setting.nExp == 0:
-        # Severance = Yonsei, STMary = STMary-Colon
-        data_set_full = ['TCGA_CRC_Kather', 'Severance',  \
-                         'Severance_new', 'Severance_2', 'STMary', 'CPATC_COAD', 'Mayo_Colon']  # 'TCGA_CRC', 
-                
-        str_trn_data = 'Severance'
+    # Dataset names = folder names under DATA_PNG_PATH_PREFIX_MSIDETECT. In the paper, the colorectal model
+    # was trained on Yonsei-1 and the gastric model on TCGA-STAD + Yonsei-Classic; add your test cohorts to data_set_full.
+    if setting.nExp == 0:   # colorectal cancer
+        data_set_full = ['CRC_train', 'CRC_test']
+        str_trn_data = 'CRC_train'
 
-    elif setting.nExp == 1:
-        data_set_full = ['STMary_GC', 'GC_ICI', 'Molecular-Subtypes']
-        
-        str_trn_data = 'Pooled_STAD_wo_Yonsei_immuno'        
+    elif setting.nExp == 1:   # gastric cancer
+        data_set_full = ['Gastric_train', 'Gastric_test']
+        str_trn_data = 'Gastric_train'
             
     #- experiment settings:
     print('Training = %s' % str_trn_data)
@@ -104,7 +102,7 @@ if __name__ == "__main__":
     setting.n_layers = 6    
     setting.save_directory = './results/save_models'
     
-    DATA_PNG_PATH_PREFIX_MSIDETECT = "Z:\\PUBLIC\\lab_members\\sunho_park\\data\\WSIs\\WSI_features\\MSIDETECT_MODELS\\"
+    DATA_PNG_PATH_PREFIX_MSIDETECT = './features/'   # <dataset>/MODEL_0 ... MODEL_8
     RESULT_SAVE_PATH = "./results/"    
 
     # Training MSI   

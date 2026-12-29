@@ -424,12 +424,19 @@ class dgp_classifier:
             str_candid = re.findall("MODEL_\d", str_filepath)[0]
             model_number = np.int_(str_candid.split("_")[1])
 
-            model_loading_path = os.path.join(setting.model_ref_path, f'MODEL_{model_number}_fc.pt')            
-            model_ = torch.load(model_loading_path, map_location=torch.device(device_))    
+            # The prior mean is the classification head (fc) of the matching MSIDETECT CNN.
+            # Download the 9 CNNs (Exp0_MODEL_Full ... Exp8_MODEL_Full) from the authors'
+            # release, Zenodo 5151502, and set setting.msidetect_dir to their folder.
+            model_loading_path = os.path.join(setting.msidetect_dir, f'Exp{model_number}_MODEL_Full')
+            if not os.path.isfile(model_loading_path):
+                raise FileNotFoundError(
+                    f'MSIDETECT model not found: {model_loading_path}. Download Exp0-8_MODEL_Full '
+                    'from https://zenodo.org/records/5151502 and set msidetect_dir.')
+            model_ = torch.load(model_loading_path, map_location=torch.device(device_), weights_only=False)
 
             model_.eval()
 
-            self.model_prior_mean = model_                        
+            self.model_prior_mean = model_.fc
             for param in self.model_prior_mean.parameters():
                 param.requires_grad = False
         else:
@@ -449,7 +456,7 @@ class dgp_classifier:
     def load_model(self, str_filefullpath):
         print('load the trained model: ' + str_filefullpath)
 
-        self.base_model.load_state_dict(torch.load(str_filefullpath))
+        self.base_model.load_state_dict(torch.load(str_filefullpath, map_location=device_))
         return None
 
     def save_model(self, str_filefullpath):

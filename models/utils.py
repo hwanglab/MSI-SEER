@@ -27,17 +27,13 @@ class data_feature_mat(object):
 def get_MSI_data_with_tileinfo(str_data_path):     
     fname_list = glob.glob(os.path.join(str_data_path, '*.npz'))
 
-    if platform == "linux" or platform == "linux2":
-        str_sep = "/"
-    elif platform == "win32" or platform == "win64":
-        str_sep = "\\"
             
     img_features = []
     img_names = []
     img_tilenames = []
     img_Nis = []
     for fname in fname_list:        
-        str_tmp = fname.split(str_sep)
+        str_tmp = [os.path.basename(fname)]
         key = str_tmp[-1].split('.')    
 
         img_tmp = np.load(fname, allow_pickle=True)

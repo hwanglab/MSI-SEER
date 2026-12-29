@@ -8,9 +8,9 @@ We leveraged the implementations available at the provided [source](https://gith
 
 All reference models undergo an 8-epoch training process utilizing the Adam optimization algorithm, with a batch size of 128, a learning rate set to 1e-4, and an L2 weight decay of 1e-5. Throughout the training phase, we consistently store model iterations that exhibit the lowest validation loss, ensuring optimal performance.
 
-### [MSIDETECT](https://jnkather.github.io/msidetect/?fireglass_rsn=true#fireglass_params&tabid=aa57b94d82485517&start_with_session_counter=2&application_server_address=mc9.prod.fire.glass)
+### MSIDETECT
 
-Additionally, we employed [models](https://zenodo.org/record/5151502#.ZFHjeXbMKUl) trained for MSI-H prediction derived from previous research, performing independent training and evaluation on our dataset to further validate our approach.
+Additionally, we employed [models](https://zenodo.org/records/5151502) trained for MSI-H prediction derived from previous research, performing independent training and evaluation on our dataset to further validate our approach.
 
 ## Run baseline
 ```

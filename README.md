@@ -155,7 +155,7 @@ Licenses:
 
 ## Contact
 
-- Trained weights: please email **CONTACT_EMAIL_PLACEHOLDER** (replace (at) and (dot)).
+- Trained weights: please email **sunho (dot) park (at) vumc (dot) org** (replace (at) and (dot)).
 - Questions about the code: please open a GitHub issue.
 
 ## AI assistance
